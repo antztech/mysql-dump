@@ -1,12 +1,12 @@
 @echo off
 
 :: make sure to change the settings from line 4-8
-set dbUser=root
+set dbUser=
 set dbPassword=""
-::set backupDir="C:\Localhost_Backup"
-set backupDir="\\172.30.5.13\archive repository\general\Database_Backup\Team Supreme Intranet"
-set mysqldump="C:\wamp64\bin\mysql\mysql9.1.0\bin\mysqldump.exe"
-set mysqlDataDir="C:\wamp64\bin\mysql\mysql9.1.0\data"
+::set backupDir
+set backupDir=""
+set mysqldump="{{localinstallation}}\mysqldump.exe"
+set mysqlDataDir="{{localinstallation}}\data"
 
 :: get date
 for /F "tokens=2-4 delims=/ " %%i in ('date /t') do (
@@ -47,4 +47,5 @@ for /d %%f in (*) do (
 
 	%mysqldump% --host="localhost" --user=%dbUser% --password=%dbPassword% --single-transaction --add-drop-table --databases %%f > %backupDir%\%dirName%\%%f.sql
 )
+
 popd
